@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramya Editz</title>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    body{
+      margin:0;
+      padding:0;
+      font-family:Arial;
+      background:#0f0f0f;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .box{
+      text-align:center;
+      background:#1c1c1c;
+      padding:40px;
+      border-radius:20px;
+      width:320px;
+      box-shadow:0 0 20px rgba(255,255,255,0.1);
+    }
+
+    h1{
+      margin-bottom:10px;
+    }
+
+    p{
+      color:#bdbdbd;
+      margin-bottom:20px;
+    }
+
+    button{
+      padding:14px 28px;
+      border:none;
+      border-radius:10px;
+      background:#3399ff;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      opacity:0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Ramya Editz</h1>
+
+    <p>Professional Video Editing Service</p>
+
+    <button id="pay-btn">
+      Pay ₹499
+    </button>
+  </div>
+
+  <script>
+
+    document.getElementById("pay-btn").onclick = function () {
+
+      var options = {
+
+        key: "rzp_test_YOURKEY",
+
+        amount: 49900,
+
+        currency: "INR",
+
+        name: "Ramya Editz",
+
+        description: "Video Editing Payment",
+
+        handler: function (response){
+
+          alert("Payment Successful");
+
+          console.log(response);
+
+        },
+
+        theme: {
+          color: "#3399ff"
+        }
+
+      };
+
+      var rzp1 = new Razorpay(options);
+
+      rzp1.open();
+
+    };
+
+  </script>
+
+</body>
+</html>
